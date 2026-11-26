@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>عصائر جنتي | كوكتيلات • سلطات فواكه • عصائر طبيعية</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com"></script>
+<!-- Google Fonts: Cairo -->
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<!-- Font Awesome Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<script>
+tailwind.config = {
+theme: {
+extend: {
+colors: {
+// Ruhige, gedeckte Farben (nicht zu bunt)
+jannatiSlate: '#2C3A32', // Tiefes Grau-Grün für Header & Hauptbuttons
+jannatiSlateDark: '#1E2722', // Dunkles Grau-Grün für Kontraste
+jannatiOchre: '#B8843A', // Gedämpftes, warmes Ocker statt grellem Gelb/Orange
+jannatiSand: '#EFECE6', // Ruhiger, warmer Hellgrau-Sandton für Akzente
+jannatiBg: '#F3F4F6', // Helles Grau für den Hintergrund
+jannatiText: '#1F2924' // Gut lesbares Dunkelgrau
+},
+fontFamily: {
+arabic: ['Cairo', 'sans-serif']
+}
+}
+}
+}
+</script>
+<style>
+body {
+font-family: 'Cairo', sans-serif;
+background-color: #F3F4F6;
+color: #1F2924;
+position: relative;
+overflow-x: hidden;
+}
+/* Dezenter hellgrauer Hintergrund mit Mangos, Äpfeln, Bananen & weiteren Motiven /
+.fruit-bg-layer {
+position: fixed;
+inset: 0;
+z-index: -1;
+pointer-events: none;
+background-color: #F3F4F6;
+background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' viewBox='0 0 260 260'%3E%3Cg fill='none' stroke='%239CA3AF' stroke-width='1.5' stroke-opacity='0.24' stroke-linecap='round' stroke-linejoin='round'%3E%3C!-- Mango --%3E%3Cg transform='translate(24, 22) rotate(-18)'%3E%3Cpath d='M22 4C10 4 4 15 6 27c2 11 11 17 20 14 9-3 12-15 8-26-2-6-6-11-12-11z'/%3E%3Cpath d='M22 4c2-3 5-3 7-1'/%3E%3C/g%3E%3C!-- Apfel --%3E%3Cg transform='translate(145, 28) rotate(12)'%3E%3Cpath d='M18 11c-6-3-14 1-15 10-1 8 4 17 10 19 3 1 5 0 7 0s4 1 7 0c6-2 11-11 10-19-1-9-9-13-15-10z'/%3E%3Cpath d='M20 11c0-4 2-7 5-8'/%3E%3Cpath d='M20 7c3-2 7-2 9 0'/%3E%3C/g%3E%3C!-- Banane --%3E%3Cg transform='translate(80, 110) rotate(24)'%3E%3Cpath d='M6 28c14 6 31-2 38-18-5 10-16 14-27 11-5-1-9-4-11-7z'/%3E%3Cpath d='M5 28l-2 2'/%3E%3C/g%3E%3C!-- Becher / Saftglas --%3E%3Cg transform='translate(195, 118) rotate(-10)'%3E%3Cpath d='M8 8h22l-3 28H11L8 8z'/%3E%3Cpath d='M10 15h18'/%3E%3Cpath d='M22 8l5-7'/%3E%3C/g%3E%3C!-- Erdbeere --%3E%3Cg transform='translate(32, 185) rotate(15)'%3E%3Cpath d='M18 8c-7 0-12 6-10 14 2 7 8 12 10 14 2-2 8-7 10-14 2-8-3-14-10-14z'/%3E%3Cpath d='M13 8l5 3 5-3'/%3E%3C/g%3E%3C!-- Crêpe / Waffel-Dreieck --%3E%3Cg transform='translate(150, 188) rotate(-14)'%3E%3Cpath d='M6 32L22 6l16 26H6z'/%3E%3Cpath d='M12 24h20'/%3E%3Cpath d='M16 17h12'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+background-size: 260px 260px;
+}
+.no-scrollbar::-webkit-scrollbar {
+display: none;
+}
+.no-scrollbar {
+-ms-overflow-style: none;
+scrollbar-width: none;
+}
+/ Sanfte Scroll-Animationen, standardmäßig gut sichtbar damit unten nichts hängen bleibt */
+.reveal-item {
+opacity: 1;
+transform: translateY(0);
+transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal-item.will-animate {
+opacity: 0;
+transform: translateY(20px);
+}
+.reveal-item.is-visible {
+opacity: 1;
+transform: translateY(0);
+}
+@keyframes softBounce {
+0%, 100% { transform: translateY(0); }
+50% { transform: translateY(7px); }
+}
+.animate-soft-bounce {
+animation: softBounce 2s infinite ease-in-out;
+}
+</style>
+</head>
+<body class="pb-28 selection:bg-jannatiOchre selection:text-white">
+<div class="fruit-bg-layer" aria-hidden="true"></div>
+
+<!-- Header / Hero Bereich in ruhigen, gedeckten Farben -->
+<header class="relative bg-gradient-to-b from-jannatiSlateDark via-jannatiSlate to-jannatiSlateDark text-white rounded-b-[2.5rem] shadow-lg overflow-hidden">
+<div class="relative max-w-5xl mx-auto px-5 pt-6 pb-10">
+<!-- Top Bar: Standort & Facebook Button -->
+<div class="flex flex-wrap justify-between items-center gap-3 mb-8">
+<div class="flex items-center gap-2 text-xs sm:text-sm bg-white/10 border border-white/15 px-3.5 py-1.5 rounded-full text-stone-100">
+<i class="fa-solid fa-location-dot text-jannatiOchre"></i>
+<span>المليحة – ريف دمشق</span>
+</div>
+
+<!-- Offizieller Facebook Button -->
+<a href="https://www.facebook.com/share/1DZVh6YjHL/" target="_blank" rel="noopener noreferrer"
+class="flex items-center gap-2 bg-[#2B4C7E] hover:bg-[#233E68] text-white text-xs sm:text-sm font-bold px-4 py-2 rounded-full shadow transition active:scale-95">
+<i class="fa-brands fa-facebook text-base"></i>
+<span>صفحتنا عالفيسبوك</span>
+</a>
+</div>
+
+<!-- Logo & Markenname -->
+<div class="text-center max-w-xl mx-auto">
+<div class="w-24 h-24 sm:w-28 sm:h-28 mx-auto mb-4 rounded-full bg-white p-1.5 shadow-xl border-2 border-jannatiOchre flex items-center justify-center overflow-hidden">
+<img src="FB_IMG_1795723489129.jpg" alt="شعار عصائر جنتي"
+onerror="this.style.display='none'; document.getElementById('fallback-logo').classList.remove('hidden');"
+class="w-full h-full object-cover object-center rounded-full scale-125">
+<div id="fallback-logo" class="hidden flex flex-col items-center justify-center text-jannatiSlate">
+<i class="fa-solid fa-martini-glass-citrus text-3xl text-jannatiOchre"></i>
+<span class="font-black text-xs mt-1">عصائر جنتي</span>
+</div>
+</div>
+
+<h1 class="text-3xl sm:text-5xl font-black tracking-tight text-white mb-2">
+عصائر <span class="text-jannatiOchre">جنتي</span>
+</h1>
+<p class="text-stone-200 text-sm sm:text-base font-medium mb-6">
+كوكتيلات • سلطات فواكه بالقشطة والعسل • عصائر طبيعية وكريب
+</p>
+
+<!-- Direkt-Anruf Buttons für Lieferung (توصيل) -->
+<div class="flex flex-wrap justify-center gap-2.5 mb-7">
+<a href="tel:0962940913" class="flex items-center gap-2 bg-white/10 hover:bg-jannatiOchre text-white px-4 py-2 rounded-2xl border border-jannatiOchre/50 text-xs sm:text-sm font-bold transition">
+<i class="fa-solid fa-motorcycle text-jannatiOchre"></i>
+<span>توصيل: 0962940913</span>
+</a>
+<a href="tel:0934162331" class="flex items-center gap-2 bg-white/10 hover:bg-jannatiOchre text-white px-4 py-2 rounded-2xl border border-jannatiOchre/50 text-xs sm:text-sm font-bold transition">
+<i class="fa-solid fa-phone text-jannatiOchre"></i>
+<span>0934162331</span>
+</a>
+</div>
+
+<!-- Suchfeld -->
+<div class="relative max-w-md mx-auto mb-6">
+<input type="text" id="search-input" onkeyup="renderMenu()" placeholder="شو عبالك تحلّي اليوم؟ (كريب، سلطة فواكه، ميلك شيك...)"
+class="w-full bg-white text-jannatiText placeholder-stone-400 rounded-2xl py-3.5 px-5 pr-12 shadow focus:outline-none focus:ring-2 focus:ring-jannatiOchre text-sm">
+<i class="fa-solid fa-magnifying-glass absolute top-4 right-4 text-jannatiSlate"></i>
+</div>
+
+<!-- Animierter Scroll-Down Button -->
+<a href="#menu-section" class="inline-flex flex-col items-center text-stone-200 hover:text-jannatiOchre transition text-xs font-bold mt-1">
+<span>تصفح المنيو</span>
+<i class="fa-solid fa-chevron-down text-base mt-1 animate-soft-bounce text-jannatiOchre"></i>
+</a>
+</div>
+</div>
+</header>
+
+<!-- Hauptbereich: Kategorien & Produkte -->
+<main id="menu-section" class="max-w-5xl mx-auto px-4 pt-6">
+
+<!-- Sticky Kategorien-Leiste -->
+<div class="sticky top-2 z-30 bg-jannatiBg/95 backdrop-blur-md py-3 -mx-4 px-4 mb-6 border-b border-stone-300/70">
+<div id="category-tabs" class="flex gap-2 overflow-x-auto no-scrollbar">
+</div>
+</div>
+
+<!-- Dezenter Hinweis-Banner -->
+<div class="reveal-item bg-white/95 border border-stone-300/80 rounded-2xl p-4 mb-8 flex items-center justify-between gap-4 shadow-sm">
+<div class="flex items-center gap-3.5">
+<div class="w-11 h-11 rounded-xl bg-jannatiSlate text-jannatiOchre flex items-center justify-center text-lg shrink-0">
+<i class="fa-solid fa-crown"></i>
+</div>
+<div>
+<h2 class="font-extrabold text-jannatiSlateDark text-sm sm:text-base">شغل فريش عالطلب يومياً</h2>
+<p class="text-xs sm:text-sm text-stone-600">فواكه موسمية طازجة، قشطة بلدية، عسل طبيعي، وأفخم أنواع الشوكولا.</p>
+</div>
+</div>
+</div>
+
+<!-- Produkt Grid -->
+<div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+</div>
+
+<!-- Leere Suche -->
+<div id="empty-state" class="hidden text-center py-16">
+<div class="text-4xl mb-3 text-jannatiOchre"><i class="fa-solid fa-lemon"></i></div>
+<h3 class="text-lg font-extrabold text-jannatiSlateDark">ما لقينا هاد الطلب!</h3>
+<p class="text-stone-500 text-sm mt-1">جرب تبحث عن "كريب"، "ميلك شيك"، أو "قشطة".</p>
+</div>
+
+<!-- Footer Bereich mit Facebook & Telefon -->
+<footer class="reveal-item mt-16 bg-white/95 border border-stone-300/80 rounded-3xl p-6 sm:p-8 text-center shadow-sm">
+<h3 class="text-xl font-black text-jannatiSlateDark mb-1">عصائر جنتي – المليحة</h3>
+<p class="text-stone-500 text-xs sm:text-sm mb-5">أهلاً وسهلاً فيكن بأي وقت • خدمة توصيل سريعة ضمن المليحة وريف دمشق</p>
+
+<div class="flex flex-wrap justify-center gap-3">
+<a href="https://www.facebook.com/share/1DZVh6YjHL/" target="_blank" rel="noopener noreferrer"
+class="inline-flex items-center gap-2 bg-[#2B4C7E] hover:bg-[#233E68] text-white font-bold text-sm px-5 py-2.5 rounded-2xl shadow transition">
+<i class="fa-brands fa-facebook text-lg"></i>
+<span>تابعونا على فيسبوك</span>
+</a>
+<a href="tel:0962940913"
+class="inline-flex items-center gap-2 bg-jannatiSlate hover:bg-jannatiSlateDark text-white font-bold text-sm px-5 py-2.5 rounded-2xl shadow transition">
+<i class="fa-solid fa-phone-volume text-jannatiOchre"></i>
+<span>اطلب الآن: 0962940913</span>
+</a>
+</div>
+</footer>
+</main>
+
+<!-- Schwebende Bestell-Leiste unten -->
+<div id="cart-bar" class="fixed bottom-4 inset-x-4 max-w-lg mx-auto z-40 hidden">
+<button onclick="openCartModal()" class="w-full bg-jannatiSlateDark border border-jannatiOchre/70 text-white py-3.5 px-5 rounded-2xl shadow-2xl flex items-center justify-between hover:bg-jannatiSlate transition active:scale-98">
+<div class="flex items-center gap-3">
+<span id="cart-count" class="bg-jannatiOchre text-white font-black w-7 h-7 rounded-full flex items-center justify-center text-sm">0</span>
+<span class="font-bold text-sm sm:text-base">شوف طلباتك</span>
+</div>
+<div class="flex items-center gap-2 text-stone-200 font-extrabold text-sm">
+<span>تأكيد الطلب</span>
+<i class="fa-solid fa-arrow-left"></i>
+</div>
+</button>
+</div>
+
+<!-- Warenkorb / Bestell-Modal -->
+<div id="cart-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden flex items-end sm:items-center justify-center p-0 sm:p-4">
+<div class="bg-white w-full max-w-lg rounded-t-3xl sm:rounded-3xl p-6 max-h-[88vh] flex flex-col shadow-2xl">
+<div class="flex justify-between items-center border-b border-stone-100 pb-4 mb-4">
+<h3 class="text-lg font-extrabold text-jannatiSlateDark flex items-center gap-2">
+<i class="fa-solid fa-bag-shopping text-jannatiOchre"></i>
+<span>قائمة طلباتك من جنتي</span>
+</h3>
+<button onclick="closeCartModal()" class="w-9 h-9 rounded-full bg-stone-100 hover:bg-stone-200 flex items-center justify-center text-stone-600">
+<i class="fa-solid fa-xmark"></i>
+</button>
+</div>
+
+<div id="cart-items-container" class="flex-1 overflow-y-auto space-y-3 pr-1">
+</div>
+
+<div class="mt-4 pt-4 border-t border-stone-100 space-y-3">
+<div class="grid grid-cols-2 gap-3">
+<div>
+<label class="block text-xs font-bold text-stone-600 mb-1">رقم الطاولة / أو العنوان</label>
+<input type="text" id="table-number" placeholder="طاولة 3 أو توصيل..." class="w-full border border-stone-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-jannatiSlate">
+</div>
+<div>
+<label class="block text-xs font-bold text-stone-600 mb-1">ملاحظات إضافية</label>
+<input type="text" id="order-notes" placeholder="زيادة عسل، بدون مكسرات..." class="w-full border border-stone-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-jannatiSlate">
+</div>
+</div>
+
+<button onclick="submitOrder()" class="w-full bg-jannatiSlate hover:bg-jannatiSlateDark text-white font-bold py-3.5 rounded-2xl shadow-lg transition flex items-center justify-center gap-2">
+<i class="fa-solid fa-check-circle text-jannatiOchre"></i>
+<span>إرسال الطلب للكافيه</span>
+</button>
+</div>
+</div>
+</div>
+
+<!-- Dezente Benachrichtigung (Toast) -->
+<div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 bg-jannatiSlateDark text-white border border-jannatiOchre/60 px-5 py-3 rounded-2xl shadow-xl z-50 hidden flex items-center gap-2.5">
+<i class="fa-solid fa-circle-check text-jannatiOchre"></i>
+<span id="toast-message" class="font-bold text-xs sm:text-sm">انضافت عالطلبية!</span>
+</div>
+
+<script>
+let activeCategory = 'all';
+let cart = [];
+
+const categories = [
+{ id: 'all', icon: 'fa-border-all', name: 'الكل' },
+{ id: 'fruit_salads', icon: 'fa-bowl-food', name: 'سلطات فواكه وقشطة' },
+{ id: 'crepe', icon: 'fa-stroopwafel', name: 'كريب ووافل' },
+{ id: 'shakes', icon: 'fa-blender', name: 'ميلك شيك وكوكتيل' },
+{ id: 'fresh_juice', icon: 'fa-glass-water', name: 'عصائر طبيعية' }
+ ];
+
+const menuItems = [
+{
+id: 1,
+category: 'crepe',
+badge: 'الأكثر طلباً',
+name: 'كريب جنتي السبيشال بالشوكولا والقشطة',
+desc: 'كريب طازج غرقان بصوص الشوكولا الداكنة والبيضاء مع قشطة بلدية، فستق حلبي، كيوي، أناناس وكاجو.',
+img: 'Screenshot_20261126_195731_Facebook.jpg'
+},
+{
+id: 2,
+category: 'fruit_salads',
+badge: 'ملكي',
+name: 'سلطة فواكه إمبراطور (أفوكادو وعسل)',
+desc: 'تشكيلة فواكه طازجة مع أفوكادو، قشطة، شوكولا بيضاء وداكنة، شمع العسل الطبيعي، ولوز وكاجو محمص.',
+img: 'Screenshot_20261126_195813_Facebook.jpg'
+},
+{
+id: 3,
+category: 'shakes',
+badge: 'فريش',
+name: 'ميلك شيك ثلاثي (فريز • شوكولا • كراميل)',
+desc: 'ميلك شيك كريمي مثلج محضر بالحليب الطازج مع صوص الفريز، الشوكولا البلجيكية، أو اللوتس والكراميل.',
+img: 'Screenshot_20261126_195755_Facebook.jpg'
+},
+{
+id: 4,
+category: 'fruit_salads',
+badge: 'جديد',
+name: 'بوكس جنتي بالقشطة والشوكولا البيضاء',
+desc: 'قطع كيوي وفريز وأناناس طازجة مغطاة بطبقة غنية من القشطة، ألواح الشوكولا البيضاء، العسل والكاجو.',
+img: 'Screenshot_20261126_195835_Facebook.jpg'
+},
+{
+id: 5,
+category: 'fresh_juice',
+badge: 'منعش',
+name: 'عصير كيوي طبيعي 100%',
+desc: 'عصير كيوي طازج معصور عالطلب بدون أي إضافات صناعية، بارد ومنعش.',
+img: 'Screenshot_20261126_195847_Facebook.jpg'
+},
+{
+id: 6,
+category: 'fruit_salads',
+name: 'سلطة فواكه موسمية بالقشطة والعسل',
+desc: 'مزيج الفواكه الطازجة (مانجو، كيوي، فريز، موز) مع كريمة مخفوقة، شوكولا بيضاء ورشة عسل.',
+img: 'Screenshot_20261126_195853_Facebook.jpg'
+},
+{
+id: 7,
+category: 'fruit_salads',
+name: 'بوكس النوتيلا والفواكه المقرمشة',
+desc: 'طبقات من النوتيلا والكريمة مع شرائح التفاح الأحمر، الموز، الكيوي، وحبات الشوكولا المقرمشة.',
+img: 'Screenshot_20261126_195907_Facebook.jpg'
+},
+{
+id: 8,
+category: 'fruit_salads',
+badge: 'عسل طبيعي',
+name: 'سلطة فواكه بالشهد والشوكولا البيضاء',
+desc: 'قطع أفوكادو وكيوي وأناناس مع قشطة، مكسرات مشكلة، وقطع من شهد العسل الطبيعي.',
+img: 'Screenshot_20261126_200021_Facebook.jpg'
+},
+{
+id: 9,
+category: 'fruit_salads',
+badge: 'موسم المانجو',
+name: 'بوكس المانجو الفريش مع الكريب والويفر',
+desc: 'نصف حبة مانجو طازجة مقطعة مع فواكه مشكلة، قشطة، وأصابع الويفر المقرمشة بالعسل.',
+img: 'Screenshot_20261126_200029_Facebook.jpg'
+},
+{
+id: 10,
+category: 'fruit_salads',
+name: 'كوكتيل شقف فواكه استوائية وكيندر',
+desc: 'فاكهة التنين (دراغون فروت)، كيوي، مانجو وموز مع قشطة، كاجو، وأصابع شوكولا محشية.',
+img: 'Screenshot_20261126_200052_Facebook.jpg'
+},
+{
+id: 11,
+category: 'shakes',
+name: 'كأس كوكتيل جنتي الفاخر',
+desc: 'طبقات من العصائر الطبيعية والكريمة والفواكه الطازجة مع قطع شوكولا مقرمشة ومكسرات.',
+img: 'Screenshot_20261126_200154_Facebook.jpg'
+},
+{
+id: 12,
+category: 'shakes',
+badge: 'سفري',
+name: 'شيك شوكولا جنتي (تيك أواي)',
+desc: 'مشروب الشوكولا البارد الكثيف بصوص الشوكولا الغني بعبوة عصائر جنتي الخاصة.',
+img: 'Screenshot_20261126_195829_Facebook.jpg'
+}
+ ];
+
+const scrollObserver = ('IntersectionObserver' in window) ? new IntersectionObserver((entries) => {
+entries.forEach((entry) => {
+if (entry.isIntersecting) {
+entry.target.classList.add('is-visible');
+scrollObserver.unobserve(entry.target);
+}
+});
+}, { threshold: 0.05, rootMargin: '0px 0px 80px 0px' }) : null;
+
+function observeElements() {
+const els = document.querySelectorAll('.reveal-item');
+els.forEach((el) => {
+if (!scrollObserver) {
+el.classList.add('is-visible');
+return;
+}
+const rect = el.getBoundingClientRect();
+if (rect.top < window.innerHeight + 60) {
+el.classList.add('is-visible');
+} else {
+el.classList.add('will-animate');
+scrollObserver.observe(el);
+}
+});
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+renderCategories();
+renderMenu();
+observeElements();
+});
+
+function renderCategories() {
+const container = document.getElementById('category-tabs');
+container.innerHTML = categories.map(cat => {
+const isActive = activeCategory === cat.id;
+const classes = isActive
+? 'bg-jannatiSlate text-white border-jannatiSlate shadow-sm'
+: 'bg-white text-jannatiText border-stone-300/80 hover:border-jannatiOchre';
+return &lt;button onclick="selectCategory('${cat.id}')"
+class="flex items-center gap-2 px-4 py-2 rounded-xl border text-xs sm:text-sm font-bold whitespace-nowrap transition shrink-0 ${classes}"&gt; &lt;i class="fa-solid ${cat.icon} ${isActive ? 'text-jannatiOchre' : 'text-jannatiSlate'}"&gt;&lt;/i&gt; &lt;span&gt;${cat.name}</span>
+</button>
+`;
+}).join('');
+}
+
+function selectCategory(catId) {
+activeCategory = catId;
+renderCategories();
+renderMenu();
+}
+
+function renderMenu() {
+const query = document.getElementById('search-input').value.toLowerCase().trim();
+const grid = document.getElementById('menu-grid');
+const emptyState = document.getElementById('empty-state');
+
+const filtered = menuItems.filter(item => {
+const matchesCat = activeCategory === 'all' || item.category === activeCategory;
+const matchesQuery = item.name.toLowerCase().includes(query) || item.desc.toLowerCase().includes(query);
+return matchesCat && matchesQuery;
+});
+
+if (filtered.length === 0) {
+grid.innerHTML = '';
+emptyState.classList.remove('hidden');
+return;
+}
+
+emptyState.classList.add('hidden');
+grid.innerHTML = filtered.map(item => &lt;div class="reveal-item bg-white/95 rounded-3xl overflow-hidden shadow-sm hover:shadow-md border border-stone-300/75 transition duration-300 flex flex-col justify-between group"&gt; &lt;div&gt; &lt;div class="relative h-56 overflow-hidden bg-stone-200"&gt; &lt;img src="${item.img}" alt="{item.badge ? &lt;span class="absolute top-3 right-3 bg-jannatiSlateDark/90 text-stone-100 text-xs font-bold px-3 py-1 rounded-full backdrop-blur-sm border border-jannatiOchre/40"&gt; ${item.badge}
+</span>
+` : ''}
+</div>
+
+<div class="p-5">
+<h3 class="font-extrabold text-base sm:text-lg text-jannatiSlateDark leading-snug mb-2">
+${item.name} &lt;/h3&gt; &lt;p class="text-stone-600 text-xs sm:text-sm leading-relaxed"&gt; ${item.desc}
+</p>
+</div>
+</div>
+
+<div class="px-5 pb-5 pt-2 flex items-center justify-between border-t border-stone-100">
+<span class="text-xs font-bold text-jannatiSlate bg-jannatiSand px-3 py-1.5 rounded-lg">
+حسب الحجم / السعر اليومي
+</span>
+<button onclick="addToCart(${item.id})" class="bg-jannatiSlate hover:bg-jannatiSlateDark text-white px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-1.5 active:scale-95 shadow-sm"&gt; &lt;i class="fa-solid fa-plus text-jannatiOchre"&gt;&lt;/i&gt; &lt;span&gt;أضف للطلب&lt;/span&gt; &lt;/button&gt; &lt;/div&gt; &lt;/div&gt;).join('');
+
+observeElements();
+}
+
+function addToCart(itemId) {
+const item = menuItems.find(i => i.id === itemId);
+const existing = cart.find(c => c.id === itemId);
+if (existing) {
+existing.qty += 1;
+} else {
+cart.push({ ...item, qty: 1 });
+}
+updateCartUI();
+showToast('انضافت عالطلبية! صحتين وهنا 🍹');
+}
+
+function changeQty(itemId, delta) {
+const idx = cart.findIndex(c => c.id === itemId);
+if (idx === -1) return;
+cart[idx].qty += delta;
+if (cart[idx].qty <= 0) {
+cart.splice(idx, 1);
+}
+updateCartUI();
+renderCartItems();
+}
+
+function updateCartUI() {
+const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+const cartBar = document.getElementById('cart-bar');
+if (totalQty > 0) {
+cartBar.classList.remove('hidden');
+document.getElementById('cart-count').innerText = totalQty;
+} else {
+cartBar.classList.add('hidden');
+closeCartModal();
+}
+}
+
+function openCartModal() {
+renderCartItems();
+document.getElementById('cart-modal').classList.remove('hidden');
+}
+
+function closeCartModal() {
+document.getElementById('cart-modal').classList.add('hidden');
+}
+
+function renderCartItems() {
+const container = document.getElementById('cart-items-container');
+container.innerHTML = cart.map(item => &lt;div class="flex items-center justify-between bg-stone-50 p-3 rounded-2xl border border-stone-100"&gt; &lt;div class="flex items-center gap-3 flex-1"&gt; &lt;img src="${item.img}" onerror="this.src='https://placehold.co/100x100/2C3A32/E5E7EB?text=جنتي'" class="w-12 h-12 rounded-xl object-cover object-top shrink-0">
+<h4 class="font-bold text-xs sm:text-sm text-jannatiSlateDark leading-snug">${item.name}&lt;/h4&gt; &lt;/div&gt; &lt;div class="flex items-center gap-2 bg-white border border-stone-200 rounded-xl p-1 mr-2"&gt; &lt;button onclick="changeQty(${item.id}, -1)" class="w-7 h-7 rounded-lg bg-stone-100 hover:bg-stone-200 font-bold text-stone-700">-</button>
+<span class="w-5 text-center font-bold text-sm">${item.qty}&lt;/span&gt; &lt;button onclick="changeQty(${item.id}, 1)" class="w-7 h-7 rounded-lg bg-jannatiSlate text-white font-bold"&gt;+&lt;/button&gt; &lt;/div&gt; &lt;/div&gt;).join('');
+}
+
+function submitOrder() {
+const tableOrAddress = document.getElementById('table-number').value.trim();
+if (!tableOrAddress) {
+showToast('يا ريت تكتب رقم الطاولة أو عنوان التوصيل أول شي 🙏');
+return;
+}
+cart = [];
+document.getElementById('order-notes').value = '';
+updateCartUI();
+closeCartModal();
+showToast('وصل طلبك لعصائر جنتي! ثواني وبيكون جاهز 🌟');
+}
+
+let toastTimer;
+function showToast(msg) {
+const toast = document.getElementById('toast');
+document.getElementById('toast-message').innerText = msg;
+toast.classList.remove('hidden');
+clearTimeout(toastTimer);
+toastTimer = setTimeout(() => toast.classList.add('hidden'), 3000);
+}
+</script>
+</body>
+</html>
